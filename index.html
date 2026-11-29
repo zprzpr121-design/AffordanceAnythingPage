@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Affordance Anything — Seeing Where to Interact, as Actions Unfold</title>
+  <meta name="description" content="Affordance Anything: A unified framework for dynamic spatial-temporal affordance perception across objects, functional parts, and receiving regions in robotic manipulation." />
+  <meta property="og:title" content="Affordance Anything" />
+  <meta property="og:description" content="Seeing where to interact, as actions unfold. 1.2M images, 7.6M queries, AA-Spatial (ScaleMerge), AA-Temporal, and PhysAfford." />
+  <meta property="og:image" content="assets/videos/demo_poster.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Sticky Navigation -->
+  <nav class="top-nav" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Affordance Anything</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#demo">Demo</a>
+        <a class="nav-link" href="#abstract">Overview</a>
+        <a class="nav-link" href="#dynamic">Dynamic Gallery</a>
+        <a class="nav-link" href="#capabilities">Capabilities</a>
+        <a class="nav-link" href="#method">Method</a>
+        <a class="nav-link" href="#results">Benchmarks</a>
+        <a class="nav-link" href="#downstream">VLA Policy</a>
+        <a class="nav-link" href="#bibtex">BibTeX</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-header">
+        <div class="hero-kicker">
+          <span class="kicker-pulse" aria-hidden="true"></span>
+          <span>Dynamic Affordance Perception · arXiv Preprint</span>
+        </div>
+
+        <h1 class="hero-title">
+          Affordance <span class="hero-title-accent">Anything</span>
+        </h1>
+        <p class="hero-subtitle">
+          Seeing where to interact — objects, functional parts, and receiving regions — as actions unfold.
+        </p>
+
+        <!-- Authors (exact order & affiliations from CVPR27-Affordance-Anything main.tex) -->
+        <div class="author-list">
+          <a class="author-item" href="mailto:zhangpingrui@meituan.com" title="zprzpr121@gmail.com / zhangpingrui@meituan.com">Pingrui Zhang<sup>1,2,*</sup></a>
+          <a class="author-item" href="mailto:lishuo42@meituan.com" title="lishuo42@meituan.com">Shuo Li<sup>2,*</sup></a>
+          <a class="author-item" href="mailto:hujie39@meituan.com" title="hujie39@meituan.com">Jie Hu<sup>2,&dagger;</sup></a>
+        </div>
+        <div class="affil-list">
+          <span><sup>1</sup>Fudan University</span>
+          <span><sup>2</sup>Meituan Longcat</span>
+        </div>
+        <p class="affil-note">
+          <sup>*</sup>Equal contribution &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding author
+        </p>
+
+        <!-- Action Links (Update hrefs in index.html once arXiv / GitHub / HF links are live) -->
+        <div class="action-bar">
+          <a class="btn btn-primary" href="#demo" id="watchDemoBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            <span>Watch Narrated Demo</span>
+            <span class="btn-tag">2:23</span>
+          </a>
+          <a class="btn" href="#" data-coming-soon="arXiv PDF link will be added right after arXiv submission.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>arXiv Paper</span>
+            <span class="btn-tag">Soon</span>
+          </a>
+          <a class="btn" href="#" data-coming-soon="Code & model weights will be released publicly upon arXiv release.">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span>Code &amp; Checkpoints</span>
+            <span class="btn-tag">Soon</span>
+          </a>
+          <a class="btn" href="#" data-coming-soon="PhysAfford benchmark & dataset release link coming soon.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <span>PhysAfford Benchmark</span>
+            <span class="btn-tag">Soon</span>
+          </a>
+          <a class="btn" href="#bibtex" id="jumpBibBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>BibTeX</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Cinema Video Player -->
+      <div class="cinema-shell" id="demo">
+        <div class="cinema-topbar">
+          <div class="cinema-title-group">
+            <span class="cinema-badge">FULL DEMO · 1080p</span>
+            <span>Affordance Anything — Narrated Overview</span>
+          </div>
+        </div>
+        <div class="video-frame">
+          <video id="heroDemoVideo" controls preload="metadata" playsinline poster="assets/videos/demo_poster.jpg">
+            <source src="assets/videos/demo_main_web.mp4" type="video/mp4" />
+            <track kind="subtitles" src="assets/subtitles/demo_en.vtt" srclang="en" label="English" default />
+          </video>
+        </div>
+        <div class="chapter-bar" aria-label="Demo video chapters">
+          <button type="button" class="chapter-btn active" data-time="0"><span class="chapter-time">0:00</span> Intro</button>
+          <button type="button" class="chapter-btn" data-time="8"><span class="chapter-time">0:08</span> Spatial Precision</button>
+          <button type="button" class="chapter-btn" data-time="28"><span class="chapter-time">0:28</span> Oven 4-Stage + When</button>
+          <button type="button" class="chapter-btn" data-time="52"><span class="chapter-time">0:52</span> Grasp → Pour</button>
+          <button type="button" class="chapter-btn" data-time="66"><span class="chapter-time">1:06</span> Dynamic Water</button>
+          <button type="button" class="chapter-btn" data-time="82"><span class="chapter-time">1:22</span> 1,000-Video Wall</button>
+          <button type="button" class="chapter-btn" data-time="99"><span class="chapter-time">1:39</span> ScaleMerge</button>
+          <button type="button" class="chapter-btn" data-time="113"><span class="chapter-time">1:53</span> π₀.₅ Policy</button>
+          <button type="button" class="chapter-btn" data-time="133"><span class="chapter-time">2:13</span> Finale</button>
+        </div>
+      </div>
+
+      <!-- 5-Stat Impact Ribbon -->
+      <div class="metrics-ribbon">
+        <div class="metric-pill">
+          <div class="metric-val">1.2M / 7.6M</div>
+          <div class="metric-label">Images &amp; Queries</div>
+          <div class="metric-sub">incl. 1.16M verified negatives</div>
+        </div>
+        <div class="metric-pill">
+          <div class="metric-val">50.93% IoU</div>
+          <div class="metric-label">PhysAfford-Spatial</div>
+          <div class="metric-sub">+5.44 pp over GPT-6 Sol</div>
+        </div>
+        <div class="metric-pill">
+          <div class="metric-val">79.10% F1</div>
+          <div class="metric-label">PhysAfford-Temporal</div>
+          <div class="metric-sub">+14.80 pp over GPT-6 Sol</div>
+        </div>
+        <div class="metric-pill">
+          <div class="metric-val">0.5073 SIM</div>
+          <div class="metric-label">AGD20K Hard</div>
+          <div class="metric-sub">+14.6 pp over AffordanceLLM</div>
+        </div>
+        <div class="metric-pill">
+          <div class="metric-val">+2.6 pp</div>
+          <div class="metric-label">π₀.₅ Randomized</div>
+          <div class="metric-sub">Zero-shot sim teacher · 0 latency</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Abstract & Paper Teaser -->
+  <section class="section section-subtle" id="abstract">
+    <div class="container">
+      <div class="container-narrow" style="padding:0;">
+        <div class="section-head">
+          <span class="section-eyebrow">01 · Overview</span>
+          <h2 class="section-title">Dynamic Affordance Perception for Real-World Manipulation</h2>
+        </div>
+
+        <div class="tldr-box">
+          <span class="tldr-label">TL;DR</span>
+          In long-horizon manipulation, where to interact changes continuously across functional parts, manipulated objects, and receiving regions as stages progress. <strong>Affordance Anything</strong> introduces a reverse region-to-query data engine (<strong>1.2M images / 7.6M queries</strong>), a coupled spatial-temporal architecture (<strong>AA-Spatial</strong> with <em>ScaleMerge</em> &amp; <strong>AA-Temporal</strong>), and the <strong>PhysAfford</strong> benchmark — establishing new state-of-the-art accuracy and improving downstream <strong>&pi;<sub>0.5</sub></strong> VLA policies via <strong>zero-shot</strong> affordance supervision with zero inference overhead.
+        </div>
+
+        <p class="abstract-text">
+          Robotic manipulation in the real world requires perceiving <em>where</em> to interact as an action unfolds — across whole objects, fine-grained functional parts, and destination or receiving regions that continuously shift with task stage and executing arm. Existing affordance datasets and models remain limited in scale, semantic diversity, and static single-frame formulation, often failing on subtle functional parts, cluttered referring expressions, or bimanual stage transitions. We introduce <strong>Affordance Anything</strong>, a scalable framework for dynamic spatial-temporal affordance perception. First, we design a <em>reverse region-to-query</em> data engine that discovers multi-granularity interaction regions before generating rich action-compatible queries and explicit all-zero negative supervision, producing <strong>1.2M image records</strong> and <strong>7.6M language queries</strong> across real-robot, egocentric, and general domains. Second, we present <strong>AA-Spatial</strong>, featuring <em>ScaleMerge</em> multi-resolution fusion between Qwen3.5-2B semantics and SAM3 pyramid features, paired with <strong>AA-Temporal</strong> (Qwen3.5-27B) to parse affordance-aligned action boundaries and executing arms over complete manipulation episodes. Evaluated on our newly introduced <strong>PhysAfford</strong> spatial and temporal benchmarks as well as <strong>AGD20K Hard</strong>, Affordance Anything substantially outperforms specialized affordance baselines and frontier multimodal models. Finally, incorporating strictly <strong>zero-shot</strong> AA-Spatial predictions — generated without any RoboTwin or simulation-style training data — as a training-time auxiliary supervision signal improves <strong>&pi;<sub>0.5</sub></strong> policy success on 50 RoboTwin 2.0 tasks from <strong>73.0% to 75.1%</strong> (+2.6 pp under visual randomization) with zero runtime latency overhead.
+        </p>
+      </div>
+
+      <figure class="figure-card" style="margin:0;">
+        <div class="figure-zoom-wrap" data-lightbox data-caption="Figure 1: Affordance Anything overview — (a) training distribution over 1.15M images and 35+ action types; (b) open-vocabulary fine-grained affordance prediction and 4-stage bimanual dynamic oven evolution; (c) multi-axis capability radar against frontier VLMs; (d) ScaleMerge multi-resolution fusion architecture.">
+          <img src="assets/figures/teaser.png" alt="Affordance Anything paper teaser figure" loading="eager" />
+          <span class="zoom-hint">Click to zoom</span>
+        </div>
+        <figcaption class="figure-caption">
+          <strong>Figure 1. Affordance Anything Overview.</strong> (a) Training image and action-type distributions across 1.15M training images (74.37% real-robot, 14.31% egocentric, 11.32% general). (b) Generalization across <em>Any Instance · Any Category · Any Action</em> and coupled <strong>AA-Temporal + AA-Spatial</strong> dynamic affordance evolution on a 4-stage bimanual oven task. (c) Comprehensive gains across all PhysAfford-Spatial subsets, PhysAfford-Temporal, and AGD20K Hard. (d) <strong>ScaleMerge</strong> multi-resolution fusion.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Dynamic Real-Robot Gallery -->
+  <section class="section" id="dynamic">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">02 · Dynamic Real-Robot Demonstrations</span>
+        <h2 class="section-title">Affordance Evolves as Manipulation Unfolds</h2>
+        <p class="section-desc">
+          Select any real-robot rollout below to inspect frame-by-frame affordance overlays produced by coupled <strong>AA-Temporal</strong> stage/arm parsing and <strong>AA-Spatial</strong> heatmap prediction. Click any stage pill to seek directly to that transition.
+        </p>
+      </div>
+
+      <!-- Interactive Stage Cinema -->
+      <div class="dynamic-stage-card">
+        <div class="dynamic-stage-header">
+          <div>
+            <h3 class="dyn-task-title" id="dynTaskTitle">Put Potato into Oven &amp; Close Door</h3>
+            <p class="dyn-task-instruction" id="dynTaskInstr">Open the oven door, place the brown round potato inside the oven, then close the oven door.</p>
+          </div>
+          <div class="dyn-controls">
+            <button type="button" class="ctrl-btn" id="dynPlayToggle">Pause</button>
+            <button type="button" class="ctrl-btn speed-btn" data-speed="0.5">0.5&times;</button>
+            <button type="button" class="ctrl-btn speed-btn active" data-speed="1">1.0&times;</button>
+            <button type="button" class="ctrl-btn speed-btn" data-speed="1.5">1.5&times;</button>
+          </div>
+        </div>
+
+        <div class="dynamic-video-wrap">
+          <div class="sbs-labels" id="dynSbsLabels">
+            <span class="sbs-tag sbs-rgb">Input RGB</span>
+            <span class="sbs-tag">Affordance Overlay (AA-Temporal + AA-Spatial)</span>
+          </div>
+          <video id="dynamicPlayer" src="assets/videos/dyn_oven.mp4" loop muted playsinline controls data-autoplay-visible></video>
+        </div>
+
+        <div class="dynamic-stage-footer">
+          <div class="stage-timeline" id="dynStageTimeline" aria-label="Live interaction stages"></div>
+
+          <!-- Paper-Faithful Dual-Arm Colormap Legend -->
+          <div class="colormap-legend" aria-label="Dual-arm affordance heatmap colormap legend">
+            <div class="legend-heading">
+              <span>Dual-Arm Colormap</span>
+              <span>Intensity 0 &rarr; 1</span>
+            </div>
+            <div class="legend-row" id="legendLeftRow">
+              <div class="legend-row-label">
+                <span>Left Arm Affordance</span>
+                <span>cool</span>
+              </div>
+              <div class="legend-bar left"></div>
+            </div>
+            <div class="legend-row" id="legendRightRow">
+              <div class="legend-row-label">
+                <span>Right Arm Affordance</span>
+                <span>warm</span>
+              </div>
+              <div class="legend-bar right"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Task Selector Cards -->
+      <div class="task-selector-grid" role="list" aria-label="Real-robot dynamic affordance tasks">
+        <button type="button" class="task-card active" data-task="oven">
+          <div class="task-card-top">
+            <span class="task-card-name">1. Oven &amp; Potato (4-Stage)</span>
+            <span class="task-card-tag">Bimanual</span>
+          </div>
+          <span class="task-card-sub">Open handle (L) &rarr; Pick potato (R) &rarr; Place rack (R) &rarr; Close door (L)</span>
+        </button>
+
+        <button type="button" class="task-card" data-task="juice">
+          <div class="task-card-top">
+            <span class="task-card-name">2. Pour Orange Juice</span>
+            <span class="task-card-tag">Grasp &rarr; Pour</span>
+          </div>
+          <span class="task-card-sub">Smooth transition from bottle grasp to black mug receiving rim during pouring</span>
+        </button>
+
+        <button type="button" class="task-card" data-task="water">
+          <div class="task-card-top">
+            <span class="task-card-name">3. Wash Cutting Board</span>
+            <span class="task-card-tag">Non-Rigid</span>
+          </div>
+          <span class="task-card-sub">Shifts from beige cutting board pick region to the running faucet water stream</span>
+        </button>
+
+        <button type="button" class="task-card" data-task="cup_bin">
+          <div class="task-card-top">
+            <span class="task-card-name">4. Cup into Blue Bin</span>
+            <span class="task-card-tag">Pick &rarr; Place</span>
+          </div>
+          <span class="task-card-sub">Transitions from cylindrical drink cup grasp to the open blue bin interior</span>
+        </button>
+
+        <button type="button" class="task-card" data-task="wipe_fridge">
+          <div class="task-card-top">
+            <span class="task-card-name">5. Wipe Refrigerator Door</span>
+            <span class="task-card-tag">Surface</span>
+          </div>
+          <span class="task-card-sub">Grasps blue cleaning cloth, then localizes the entire vertical fridge door surface</span>
+        </button>
+
+        <button type="button" class="task-card" data-task="kettle_bowl">
+          <div class="task-card-top">
+            <span class="task-card-name">6. Kettle Handle &rarr; Bowl</span>
+            <span class="task-card-tag">Part &rarr; Rim</span>
+          </div>
+          <span class="task-card-sub">Targets narrow kettle handle for lifting, then locks onto the small receiving bowl</span>
+        </button>
+      </div>
+
+      <!-- 1,000-Video Expanding Wall Card -->
+      <div class="wall-banner">
+        <div class="wall-video-box">
+          <video src="assets/videos/wall_preview.mp4" loop muted playsinline controls data-autoplay-visible></video>
+        </div>
+        <div class="wall-copy">
+          <span class="cinema-badge">SCALE &amp; GENERALIZATION</span>
+          <h3>Across 1,000+ Real-Robot Manipulation Videos</h3>
+          <p>
+            Without task-specific fine-tuning, Affordance Anything generalizes seamlessly across diverse robot embodiments, camera viewpoints, cluttered kitchens, tools, deformable cloth, articulated drawers, and multi-stage bimanual workflows.
+          </p>
+          <div class="wall-pills">
+            <span class="wall-pill">9 Data Sources</span>
+            <span class="wall-pill">35 Primary + 85 Long-Tail Verbs</span>
+            <span class="wall-pill">Dual-Arm &amp; Single-Arm</span>
+            <span class="wall-pill">Zero-Shot Generalization</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Fine-Grained Spatial Capabilities & Paper Qualitative Figures -->
+  <section class="section section-subtle" id="capabilities">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">03 · Spatial Precision &amp; Qualitative Analysis</span>
+        <h2 class="section-title">Fine-Grained Grounding Beyond Whole-Object Masks</h2>
+        <p class="section-desc">
+          AA-Spatial predicts dense continuous affordance distributions that respect functional geometry, physical contact state, multi-handle equivalence, and cluttered referring expressions.
+        </p>
+      </div>
+
+      <!-- 4 Spatial Capability Cards -->
+      <div class="cap-grid">
+        <article class="cap-card">
+          <div class="cap-img-wrap" data-lightbox data-caption="Functional Parts: Localizing the slender metal spoon handle (occupying less than 2% of the scene) under active robotic approach.">
+            <img src="assets/figures/cap_spoon.jpg" alt="Fine functional part affordance on metal spoon handle" loading="lazy" />
+            <span class="zoom-hint">Zoom</span>
+          </div>
+          <div class="cap-body">
+            <div class="cap-header">
+              <h3 class="cap-title">Fine Functional Parts</h3>
+              <span class="cap-chip">Sub-2% Area</span>
+            </div>
+            <div class="cap-query">Query: “pick metal spoon”</div>
+            <p class="cap-desc">
+              Preserves high-resolution SAM3 pyramid features to isolate slender functional parts such as spoon handles, door latches, and appliance knobs instead of coarse bounding regions.
+            </p>
+          </div>
+        </article>
+
+        <article class="cap-card">
+          <div class="cap-img-wrap" data-lightbox data-caption="Receiving Regions (aff_0631_q0, IoU 0.934): With the left gripper holding the drink can in active contact, placement queries accurately localize the light green bucket opening.">
+            <img src="assets/figures/cap_can_bucket.jpg" alt="Receiving region affordance on light green bucket opening" loading="lazy" />
+            <span class="zoom-hint">Zoom</span>
+          </div>
+          <div class="cap-body">
+            <div class="cap-header">
+              <h3 class="cap-title">Receiving &amp; Destination Regions</h3>
+              <span class="cap-chip">In-Contact · IoU 0.934</span>
+            </div>
+            <div class="cap-query">Query: “place drink can into light green bucket”</div>
+            <p class="cap-desc">
+              When the robot already holds an object in contact, placement queries shift accurately onto the destination container opening rather than the held object.
+            </p>
+          </div>
+        </article>
+
+        <article class="cap-card">
+          <div class="cap-img-wrap" data-lightbox data-caption="Multiple Valid Parts: A single grasping query simultaneously activates both spatially separated handles on the black pot.">
+            <img src="assets/figures/cap_pot_handles.jpg" alt="Multi-part affordance across both handles of black pot" loading="lazy" />
+            <span class="zoom-hint">Zoom</span>
+          </div>
+          <div class="cap-body">
+            <div class="cap-header">
+              <h3 class="cap-title">Multiple Valid Interaction Parts</h3>
+              <span class="cap-chip">Mask Union</span>
+            </div>
+            <div class="cap-query">Query: “pick black pot”</div>
+            <p class="cap-desc">
+              Trained with mask-union pairing for generic queries, AA-Spatial jointly highlights all physically valid graspable parts — here both left and right handles of the black pot.
+            </p>
+          </div>
+        </article>
+
+        <article class="cap-card">
+          <div class="cap-img-wrap" data-lightbox data-caption="Instance-Specific Referring: Disambiguates the yellow towel on the right from the adjacent patterned towel hanging on the same rack.">
+            <img src="assets/figures/cap_towel.jpg" alt="Instance-specific referring affordance on right yellow towel" loading="lazy" />
+            <span class="zoom-hint">Zoom</span>
+          </div>
+          <div class="cap-body">
+            <div class="cap-header">
+              <h3 class="cap-title">Instance-Specific Grounding</h3>
+              <span class="cap-chip">Referring Cue</span>
+            </div>
+            <div class="cap-query">Query: “pick the yellow towel on the right”</div>
+            <p class="cap-desc">
+              Combines appearance and spatial referring cues from Qwen3.5-2B to select the exact target instance while suppressing visually similar distractors.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Paper Qualitative Figures Explorer -->
+      <div data-tabs>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:14px;">
+          <h3 class="method-subheading" style="margin:0;">Paper Qualitative Visualizations</h3>
+          <div class="tab-bar" role="tablist" style="margin-bottom:0;">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-target="qual-exp1">Boundary Alignment</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="qual-exp2">Bimanual Timelines</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="qual-dyn5">5-Task Dynamic Grid</button>
+          </div>
+        </div>
+
+        <div class="tab-panel active" id="qual-exp1">
+          <figure class="figure-card" style="margin:0;">
+            <div class="figure-zoom-wrap" data-lightbox data-caption="Affordance-Aligned Action Boundaries: Unlike conventional temporal segmentation (FLORA), AA-Temporal triggers transitions precisely at grasp establishment and stable placement, preventing stale affordance activation.">
+              <img src="assets/figures/exp_vis1.png" alt="Atomic action boundary comparison and impact on downstream affordance prediction" loading="lazy" />
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Why Affordance-Aligned Temporal Boundaries Matter.</strong> Conventional segmentation shifts late after grasping and lingers after placement, yielding misdirected heatmaps. <strong>AA-Temporal</strong> aligns transitions strictly to <em>Grasp Established</em> and <em>Stable Placement</em>, switching spatial targets cleanly from object to receiving interior and clearing to no-op immediately upon release.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="tab-panel" id="qual-exp2">
+          <figure class="figure-card" style="margin:0;">
+            <div class="figure-zoom-wrap" data-lightbox data-caption="Dynamic Affordance Visualization across bimanual oven manipulation and sink spoon-washing tasks with overlapping left/right arm timelines.">
+              <img src="assets/figures/exp_vis2.png" alt="Bimanual dynamic affordance visualization with left and right arm timelines" loading="lazy" />
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Bimanual Multi-Stage Timelines.</strong> Both single-arm sequential and overlapping dual-arm episodes (oven door + potato placement; sink faucet + spoon washing + dish rack placement) are decomposed by <strong>AA-Temporal</strong> and grounded per-arm by <strong>AA-Spatial</strong> using the dual-arm colormap.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="tab-panel" id="qual-dyn5">
+          <figure class="figure-card" style="margin:0;">
+            <div class="figure-zoom-wrap" data-lightbox data-caption="Extended 5-Task Real-Robot Dynamic Affordance Overview: Rice cooker, Pour orange juice, Plate & apple, Cabinet drawer (3 bottles), and Spoon handle & coffee beans.">
+              <img src="assets/figures/dynamic_aff_vis.png" alt="Five-task real-robot RGB and dynamic affordance heatmap comparison" loading="lazy" />
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Long-Horizon Diversity Across 5 Real-Robot Tasks.</strong> Paired RGB and affordance overlays spanning rice cooker articulation, orange juice pouring, dish-rack unstacking, 100-second 3-bottle drawer storage, and fine coffee-bean scooping.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Data Engine & Method Architecture -->
+  <section class="section" id="method">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">04 · Data Engine &amp; Architecture</span>
+        <h2 class="section-title">Reverse Region-to-Query Pipeline &amp; Coupled Perception</h2>
+        <p class="section-desc">
+          Scaling open-vocabulary affordance supervision requires flipping annotation order and preserving fine spatial detail alongside VLM semantic reasoning.
+        </p>
+      </div>
+
+      <!-- Part A: Data Pipeline -->
+      <div class="method-block">
+        <h3 class="method-subheading">Reverse Region-to-Query Data Engine</h3>
+        <p class="method-lead">
+          Instead of forward labeling <em>(Image, Query) &rarr; Mask</em> — which is constrained to only the demonstrated trajectory — we invert construction to <strong>Image &rarr; Candidate Regions &rarr; Compatible Action Queries &rarr; Paired Supervision</strong>, unlocking dense multi-action supervision and verified all-zero negative targets per frame.
+        </p>
+
+        <figure class="figure-card" style="margin:0;">
+          <div class="figure-zoom-wrap" data-lightbox data-caption="Reverse Region-to-Query Data Pipeline: (a) SAM3 dense grid + VLM Set-of-Mark review + contextual part crop & DINOv3 clustering; (b) 35+ action compatibility annotation per region; (c) generic union, referring, destination pairing, and 1,155,649 verified negative queries.">
+            <img src="assets/figures/data_pipeline.png" alt="Reverse region-to-query data pipeline diagram" loading="lazy" />
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+        </figure>
+
+        <div class="pillar-grid">
+          <div class="pillar-card">
+            <span class="pillar-num">01</span>
+            <h4>Multi-Granularity Region Discovery</h4>
+            <p>
+              Combines a dense point grid with <strong>SAM3</strong> proposals, <strong>Qwen3.5-397B</strong> Set-of-Mark semantic verification, contextual part cropping, and <strong>DINOv3</strong> feature clustering to recover weak-boundary parts (knobs, handles, lids, support surfaces).
+            </p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-num">02</span>
+            <h4>Region-to-Query Action Annotation</h4>
+            <p>
+              Maps each verified region to all compatible verbs across <strong>35 primary actions</strong> and <strong>85 long-tail verbs</strong> — capturing interactions far beyond the single demonstrated trajectory in each video frame.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-num">03</span>
+            <h4>Pairing &amp; 1.16M Verified Negatives</h4>
+            <p>
+              Constructs generic mask-union queries, referring expressions, destination queries, and <strong>1,155,649 explicit all-zero negative queries</strong> (absent objects or incompatible actions), consolidated into <strong>1.2M images / 7.6M queries</strong> (plus 72.5K human-verified queries).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: AA-Spatial & AA-Temporal -->
+      <div class="method-block">
+        <h3 class="method-subheading">AA-Spatial (ScaleMerge) &amp; AA-Temporal</h3>
+        <p class="method-lead">
+          Dynamic manipulation couples <em>what &amp; when</em> (<strong>AA-Temporal</strong>) with <em>where</em> at pixel precision (<strong>AA-Spatial</strong>). ScaleMerge resolves the classic trade-off between VLM reasoning depth and high-resolution part boundary sharpness.
+        </p>
+
+        <figure class="figure-card" style="margin:0;">
+          <div class="figure-zoom-wrap" data-lightbox data-caption="AA-Spatial Architecture with ScaleMerge Multi-Resolution Fusion: Frozen Qwen3.5-2B + language LoRA + 4 learnable affordance tokens fused across SAM3 72x72, 144x144, and 288x288 pyramid levels.">
+            <img src="assets/figures/aa_spatial_method.png" alt="AA-Spatial ScaleMerge multi-resolution fusion architecture" loading="lazy" />
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+        </figure>
+
+        <div class="pillar-grid-2">
+          <div class="pillar-card">
+            <span class="pillar-num">S</span>
+            <h4>AA-Spatial &amp; ScaleMerge Fusion</h4>
+            <p>
+              A frozen <strong>Qwen3.5-2B</strong> backbone with language-side LoRA (rank 16) extracts 4 learnable affordance tokens and a dense spatial map <em>R</em>. Low-resolution SAM3 features <em>F<sub>l</sub></em> (72&times;72) attend to multimodal memory <em>M</em>; mid-resolution <em>F<sub>m</sub></em> (144&times;144) receives residual gated spatial guidance with 14&times;14 coarse auxiliary supervision (&lambda;<sub>aux</sub>=0.1); high-resolution <em>F<sub>h</sub></em> (288&times;288) passes directly to the SAM3 pixel decoder.
+            </p>
+            <div class="formula-chip">F'<sub>m</sub> = F<sub>m</sub> + tanh(&gamma;) · Resize(R) &nbsp;|&nbsp; L = L<sub>BCE</sub> + L<sub>KL</sub> + L<sub>SIM</sub></div>
+          </div>
+
+          <div class="pillar-card">
+            <span class="pillar-num">T</span>
+            <h4>AA-Temporal Episode Parser</h4>
+            <p>
+              Built on <strong>Qwen3.5-27B</strong> fine-tuned over ~<strong>35K</strong> manually annotated manipulation episodes. Given a full episode video and task instruction, AA-Temporal autoregressively outputs structured action segments with affordance-aligned grasp/placement boundaries and executing arms (<code>left</code>, <code>right</code>, <code>single</code>), natively supporting overlapping bimanual intervals.
+            </p>
+            <div class="formula-chip">Video + Instruction &rarr; {(t<sub>start</sub>, t<sub>end</sub>, action, arm, query)}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Quantitative Benchmarks -->
+  <section class="section section-subtle" id="results">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">05 · Quantitative Benchmarks</span>
+        <h2 class="section-title">State-of-the-Art Across Spatial, Temporal &amp; Zero-Shot Benchmarks</h2>
+        <p class="section-desc">
+          Explore exact evaluation numbers from the paper across <strong>PhysAfford-Spatial</strong> (1,178 queries), its 6 fine-grained diagnostic subsets, <strong>AGD20K Hard</strong> (zero-shot), <strong>PhysAfford-Temporal</strong> (5,002 episodes), and <strong>ScaleMerge</strong> ablations.
+        </p>
+      </div>
+
+      <div data-tabs>
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-target="bench-spatial">PhysAfford-Spatial</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="bench-subsets">Fine-Grained Subsets</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="bench-agd">AGD20K Hard</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="bench-temporal">PhysAfford-Temporal</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="bench-ablation">ScaleMerge Ablations</button>
+        </div>
+
+        <!-- Tab 1: PhysAfford-Spatial -->
+        <div class="tab-panel active" id="bench-spatial">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="bench-table">
+                <thead>
+                  <tr class="group-row">
+                    <th rowspan="2">Method</th>
+                    <th colspan="3">Continuous Heatmap</th>
+                    <th colspan="5">Binary Mask</th>
+                  </tr>
+                  <tr>
+                    <th>KLD &darr;</th>
+                    <th>SIM &uarr;</th>
+                    <th>NSS &uarr;</th>
+                    <th>KLD &darr;</th>
+                    <th>SIM &uarr;</th>
+                    <th>NSS &uarr;</th>
+                    <th>IoU &uarr;</th>
+                    <th>Dice &uarr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>UAD</td>
+                    <td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td>
+                    <td>15.6562</td><td>0.0369</td><td>0.5171</td>
+                    <td><span class="inline-bar-cell"><span class="inline-bar-track"><span class="inline-bar-fill" style="width:5.3%"></span></span>0.0268</span></td>
+                    <td>0.0395</td>
+                  </tr>
+                  <tr>
+                    <td>DeepSeek-v4.1-flash-m17</td>
+                    <td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td>
+                    <td>14.1190</td><td>0.1301</td><td>1.6305</td>
+                    <td><span class="inline-bar-cell"><span class="inline-bar-track"><span class="inline-bar-fill" style="width:21.6%"></span></span>0.1102</span></td>
+                    <td>0.1499</td>
+                  </tr>
+                  <tr>
+                    <td>SAM3</td>
+                    <td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td>
+                    <td>14.0842</td><td>0.1345</td><td>1.6468</td>
+                    <td><span class="inline-bar-cell"><span class="inline-bar-track"><span class="inline-bar-fill" style="width:25.7%"></span></span>0.1310</span></td>
+                    <td>0.1504</td>
+                  </tr>
+                  <tr>
+                    <td>AffordanceVLM</td>
+                    <td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td>
+                    <td>12.7166</td><td>0.2063</td><td>2.6974</td>
+                    <td><span class="inline-bar-cell"><span class="inline-bar-track"><span class="inline-bar-fill" style="width:37.2%"></span></span>0.1895</span></td>
+                    <td>0.2296</td>
+                  </tr>
+                  <tr>
+                    <td>Doubao-Seed-2.0-pro</td>
+                    <td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td>
+                    <td>11.9693</td><td>0.2495</td><td>3.2377</td>
+                    <td><span class="inline-bar-cell"><span class="inline-bar-track"><span class="inline-bar-fill" style="width:45.7%"></span></span>0.2328</span></td>
+                    <td>0.2872</td>
+                  </tr>
+                  <tr>
+                    <td>Affordance-R1</td>
+                    <td>5.7397</td><td>0.3719</td><td>5.6127</td>
+                    <td>9.6194</td><td>0.3755</td><td>5.5078</td>
+                    <td><span class="inline-bar-cell"><span class="inline-bar-track"><span class="inline-bar-fill" style="width:70.4%"></span></span>0.3586</span></td>
+                    <td>0.4128</td>
+                  </tr>
+                  <tr>
+                    <td>AFUN</td>
+                    <td class="second">5.6179</td><td class="second">0.3955</td><td class="second">6.0877</td>
+                    <td>9.3385</td><td>0.3953</td><td>5.9369</td>
+                    <td><span class="inline-bar-cell"><span class="inline-bar-track"><span class="inline-bar-fill" style="width:74.7%"></span></span>0.3806</span></td>
+                    <td>0.4363</td>
+                  </tr>
+                  <tr>
+                    <td>GPT-5.6 Sol</td>
+                    <td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td>
+                    <td>7.8087</td><td>0.4480</td><td>6.5903</td>
+                    <td><span class="inline-bar-cell"><span class="inline-bar-track"><span class="inline-bar-fill" style="width:82.7%"></span></span>0.4213</span></td>
+                    <td>0.5201</td>
+                  </tr>
+                  <tr>
+                    <td>Gemini-3.5-Flash</td>
+                    <td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td>
+                    <td>7.5994</td><td>0.4648</td><td>6.8603</td>
+                    <td><span class="inline-bar-cell"><span class="inline-bar-track"><span class="inline-bar-fill" style="width:86.1%"></span></span>0.4385</span></td>
+                    <td>0.5314</td>
+                  </tr>
+                  <tr>
+                    <td>GPT-6 Sol</td>
+                    <td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td><td class="na-cell">&mdash;</td>
+                    <td class="second">7.2913</td><td class="second">0.4785</td><td class="second">7.1904</td>
+                    <td class="second"><span class="inline-bar-cell"><span class="inline-bar-track"><span class="inline-bar-fill" style="width:89.3%"></span></span>0.4549</span></td>
+                    <td class="second">0.5442</td>
+                  </tr>
+                  <tr class="row-ours">
+                    <td>AA-Spatial <span class="model-badge">Ours</span></td>
+                    <td class="best">1.4532</td><td class="best">0.4740</td><td class="best">8.4327</td>
+                    <td class="best">5.9320</td><td class="best">0.5293</td><td class="best">8.1326</td>
+                    <td class="best"><span class="inline-bar-cell"><span class="inline-bar-track"><span class="inline-bar-fill" style="width:100%"></span></span>0.5093</span></td>
+                    <td class="best">0.5902</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footnote">
+              <strong>PhysAfford-Spatial</strong> (1,178 queries across 976 real-robot images). Bold indicates best; underline indicates second-best. AA-Spatial outperforms GPT-6 Sol by <strong>+5.44 pp IoU</strong> and <strong>+4.60 pp Dice</strong>, and slashes continuous KLD from 5.6179 to 1.4532.
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Fine-Grained 6-Subset Breakdown -->
+        <div class="tab-panel" id="bench-subsets">
+          <figure class="figure-card" style="margin:0;">
+            <div class="figure-zoom-wrap" data-lightbox data-caption="Fine-Grained 6-Subset Breakdown on PhysAfford-Spatial across Functional Parts, Reference Type, and Robot Interaction State.">
+              <img src="assets/figures/physafford_tags.png" alt="Fine-grained 6-subset performance breakdown on PhysAfford-Spatial" loading="lazy" />
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+          </figure>
+          <div class="subset-grid">
+            <div class="subset-card">
+              <div class="subset-top"><span class="subset-name">w/ Functional Parts (n=867)</span><span class="delta-pill">+3.5 IoU</span></div>
+              <div class="subset-nums">AA-Spatial: <strong>45.5 / 54.0</strong> &middot; GPT-6: 41.9 / 51.0</div>
+            </div>
+            <div class="subset-card">
+              <div class="subset-top"><span class="subset-name">w/o Functional Parts (n=296)</span><span class="delta-pill">+10.2 IoU</span></div>
+              <div class="subset-nums">AA-Spatial: <strong>65.9 / 72.8</strong> &middot; GPT-6: 55.8 / 64.1</div>
+            </div>
+            <div class="subset-card">
+              <div class="subset-top"><span class="subset-name">Instance-Specific (n=608)</span><span class="delta-pill">+6.3 IoU</span></div>
+              <div class="subset-nums">AA-Spatial: <strong>53.3 / 61.1</strong> &middot; GPT-6: 47.0 / 55.8</div>
+            </div>
+            <div class="subset-card">
+              <div class="subset-top"><span class="subset-name">Category-Generic (n=568)</span><span class="delta-pill">+4.7 IoU</span></div>
+              <div class="subset-nums">AA-Spatial: <strong>48.5 / 56.9</strong> &middot; GPT-6: 43.8 / 52.8</div>
+            </div>
+            <div class="subset-card">
+              <div class="subset-top"><span class="subset-name">In-Contact / Occluded (n=698)</span><span class="delta-pill">+4.4 IoU</span></div>
+              <div class="subset-nums">AA-Spatial: <strong>48.2 / 56.6</strong> &middot; GPT-6: 43.8 / 52.6</div>
+            </div>
+            <div class="subset-card">
+              <div class="subset-top"><span class="subset-name">Non-Contact State (n=271)</span><span class="delta-pill">+8.0 IoU</span></div>
+              <div class="subset-nums">AA-Spatial: <strong>55.5 / 62.6</strong> &middot; GPT-6: 47.5 / 56.7</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: AGD20K Hard -->
+        <div class="tab-panel" id="bench-agd">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="bench-table" style="min-width:520px;">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>KLD &darr;</th>
+                    <th>SIM &uarr;</th>
+                    <th>NSS &uarr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>3DOI</td><td>4.017</td><td>0.200</td><td>0.549</td></tr>
+                  <tr><td>LOCATE-Sup-OWL</td><td>2.127</td><td>0.206</td><td>0.314</td></tr>
+                  <tr><td>Cross-View-AG</td><td>2.092</td><td>0.209</td><td>0.138</td></tr>
+                  <tr><td>Cross-View-AG+</td><td>2.034</td><td>0.218</td><td>0.342</td></tr>
+                  <tr><td>LOCATE-Sup</td><td>2.003</td><td>0.224</td><td>0.435</td></tr>
+                  <tr><td>LOCATE</td><td>1.829</td><td>0.282</td><td>0.276</td></tr>
+                  <tr><td>AffordanceLLM</td><td class="second">1.661</td><td class="second">0.361</td><td class="second">0.947</td></tr>
+                  <tr class="row-ours">
+                    <td>AA-Spatial <span class="model-badge">Ours</span></td>
+                    <td class="best">1.2711</td>
+                    <td class="best">0.5073</td>
+                    <td class="best">1.4688</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footnote">
+              <strong>AGD20K Hard</strong> (807 queries / 339 images). AA-Spatial surpasses the strongest prior affordance specialist (AffordanceLLM) by <strong>+14.6 pp SIM</strong> and <strong>+0.52 NSS</strong> while lowering KLD by 23.5%.
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: PhysAfford-Temporal -->
+        <div class="tab-panel" id="bench-temporal">
+          <div class="temporal-bars">
+            <div class="tbar-card">
+              <h4>Segment Boundary F1@0.5</h4>
+              <div class="tbar-row">
+                <div class="tbar-meta"><span class="ours-label">AA-Temporal (Ours)</span><span class="ours-label">79.10%</span></div>
+                <div class="tbar-track"><div class="tbar-fill ours" style="width:79.10%"></div></div>
+              </div>
+              <div class="tbar-row">
+                <div class="tbar-meta"><span>GPT-6 Sol</span><span>64.30%</span></div>
+                <div class="tbar-track"><div class="tbar-fill gpt" style="width:64.30%"></div></div>
+              </div>
+              <div class="tbar-row">
+                <div class="tbar-meta"><span>Gemini-3.5</span><span>47.05%</span></div>
+                <div class="tbar-track"><div class="tbar-fill gem" style="width:47.05%"></div></div>
+              </div>
+            </div>
+
+            <div class="tbar-card">
+              <h4>Action Type Accuracy</h4>
+              <div class="tbar-row">
+                <div class="tbar-meta"><span class="ours-label">AA-Temporal (Ours)</span><span class="ours-label">90.81%</span></div>
+                <div class="tbar-track"><div class="tbar-fill ours" style="width:90.81%"></div></div>
+              </div>
+              <div class="tbar-row">
+                <div class="tbar-meta"><span>GPT-6 Sol</span><span>84.50%</span></div>
+                <div class="tbar-track"><div class="tbar-fill gpt" style="width:84.50%"></div></div>
+              </div>
+              <div class="tbar-row">
+                <div class="tbar-meta"><span>Gemini-3.5</span><span>75.05%</span></div>
+                <div class="tbar-track"><div class="tbar-fill gem" style="width:75.05%"></div></div>
+              </div>
+            </div>
+
+            <div class="tbar-card">
+              <h4>Executing Arm Accuracy</h4>
+              <div class="tbar-row">
+                <div class="tbar-meta"><span class="ours-label">AA-Temporal (Ours)</span><span class="ours-label">94.95%</span></div>
+                <div class="tbar-track"><div class="tbar-fill ours" style="width:94.95%"></div></div>
+              </div>
+              <div class="tbar-row">
+                <div class="tbar-meta"><span>GPT-6 Sol</span><span>89.23%</span></div>
+                <div class="tbar-track"><div class="tbar-fill gpt" style="width:89.23%"></div></div>
+              </div>
+              <div class="tbar-row">
+                <div class="tbar-meta"><span>Gemini-3.5</span><span>80.00%</span></div>
+                <div class="tbar-track"><div class="tbar-fill gem" style="width:80.00%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="bench-table" style="min-width:520px;">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Seg. F1@0.5 &uarr;</th>
+                    <th>Action Acc. &uarr;</th>
+                    <th>Arm Acc. &uarr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Gemini-3.5</td><td>47.05%</td><td>75.05%</td><td>80.00%</td></tr>
+                  <tr><td>GPT-6 Sol</td><td class="second">64.30%</td><td class="second">84.50%</td><td class="second">89.23%</td></tr>
+                  <tr class="row-ours">
+                    <td>AA-Temporal <span class="model-badge">Ours</span></td>
+                    <td class="best">79.10%</td>
+                    <td class="best">90.81%</td>
+                    <td class="best">94.95%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footnote">
+              <strong>PhysAfford-Temporal</strong> (5,002 manipulation episodes · 2,906 unique tasks · 29,189 human-annotated segments). AA-Temporal delivers <strong>+14.80 pp</strong> Seg. F1@0.5, <strong>+6.31 pp</strong> Action Acc., and <strong>+5.72 pp</strong> Arm Acc. over GPT-6 Sol.
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: ScaleMerge Ablations -->
+        <div class="tab-panel" id="bench-ablation">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="bench-table">
+                <thead>
+                  <tr class="group-row">
+                    <th rowspan="2">Architecture Variant</th>
+                    <th colspan="3">PhysAfford-Spatial (Continuous)</th>
+                    <th colspan="3">AGD20K Hard (Continuous)</th>
+                  </tr>
+                  <tr>
+                    <th>KLD &darr;</th>
+                    <th>SIM &uarr;</th>
+                    <th>NSS &uarr;</th>
+                    <th>KLD &darr;</th>
+                    <th>SIM &uarr;</th>
+                    <th>NSS &uarr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>w/o Qwen (SAM3 text only)</td>
+                    <td>1.5707</td><td>0.4413</td><td>7.9830</td>
+                    <td>1.2566</td><td>0.4426</td><td>1.3372</td>
+                  </tr>
+                  <tr>
+                    <td>w/o Qwen LoRA</td>
+                    <td>1.5644</td><td>0.4502</td><td>8.1287</td>
+                    <td>1.2903</td><td>0.4640</td><td>1.3755</td>
+                  </tr>
+                  <tr>
+                    <td>w/o spatial map &amp; coarse aux</td>
+                    <td>1.4755</td><td>0.4662</td><td>8.1790</td>
+                    <td class="second">1.1973</td><td class="second">0.4920</td><td class="second">1.4664</td>
+                  </tr>
+                  <tr>
+                    <td>w/o auxiliary supervision (&lambda;<sub>aux</sub>=0)</td>
+                    <td class="second">1.4620</td><td class="second">0.4678</td><td class="second">8.2695</td>
+                    <td>1.2529</td><td>0.4857</td><td>1.4481</td>
+                  </tr>
+                  <tr class="row-ours">
+                    <td>AA-Spatial (Full ScaleMerge) <span class="model-badge">Ours</span></td>
+                    <td class="best">1.4464</td><td class="best">0.4711</td><td class="best">8.3488</td>
+                    <td class="best">1.1701</td><td class="best">0.4959</td><td class="best">1.4709</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footnote">
+              Controlled ablation study (Table 3 in paper). Every component — Qwen3.5 semantics, language-side LoRA, gated mid-resolution spatial map injection, and 14&times;14 coarse auxiliary supervision — contributes monotonically to both in-domain robotic precision and zero-shot AGD20K Hard transfer.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Downstream VLA Policy Learning (RoboTwin 2.0) -->
+  <section class="section" id="downstream">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">06 · Downstream Robotic Manipulation</span>
+        <h2 class="section-title">Improving &pi;<sub>0.5</sub> VLA Policies with Zero-Shot Affordance Supervision</h2>
+        <p class="section-desc">
+          We evaluate how AA-Spatial benefits downstream vision-language-action policies across all <strong>50 RoboTwin 2.0 tasks</strong> (1,000 rollouts per policy, trained for 50k steps on 8&times; H100 GPUs). Notably, AA-Spatial has <strong>never seen RoboTwin or simulation-style data during training</strong> — all RoboTwin affordance heatmaps are predicted <strong>zero-shot</strong> across both Clean and Randomized scenes, illustrating its zero-shot generalization.
+        </p>
+      </div>
+
+      <!-- Policy Metrics Comparison -->
+      <div class="policy-summary-grid">
+        <div class="policy-card">
+          <h3>RoboTwin 2.0 Success Rate (50 Tasks &middot; 1,000 Rollouts / Policy)</h3>
+          <div class="policy-bar-group">
+            <div class="policy-bar-head">
+              <span class="pname">&pi;<sub>0.5</sub> Baseline</span>
+              <span class="pstats">Clean 72.4% &middot; Rand 73.6% &middot; <strong>Avg 73.0%</strong></span>
+            </div>
+            <div class="policy-bar-track"><div class="policy-bar-fill base" style="width:73.0%"></div></div>
+          </div>
+
+          <div class="policy-bar-group">
+            <div class="policy-bar-head">
+              <span class="pname">&pi;<sub>0.5</sub> + AA Heatmap Input</span>
+              <span class="pstats">Clean 75.6% &middot; Rand 70.6% &middot; <strong>Avg 73.1%</strong> (+0.1)</span>
+            </div>
+            <div class="policy-bar-track"><div class="policy-bar-fill inp" style="width:73.1%"></div></div>
+          </div>
+
+          <div class="policy-bar-group">
+            <div class="policy-bar-head">
+              <span class="pname" style="color:#0369a1;">&pi;<sub>0.5</sub> + AA Auxiliary Supervision (Ours)</span>
+              <span class="pstats">Clean 74.0% &middot; <strong style="color:#0369a1;">Rand 76.2%</strong> &middot; <strong style="color:#0369a1;">Avg 75.1% (+2.1)</strong></span>
+            </div>
+            <div class="policy-bar-track"><div class="policy-bar-fill aux" style="width:75.1%"></div></div>
+          </div>
+        </div>
+
+        <div class="policy-card">
+          <h3>Key Scientific Takeaways</h3>
+          <ul class="policy-highlight-list">
+            <li>
+              <span class="hl-dot"></span>
+              <span><strong>Zero-Shot Generalization to Unseen Visual Styles:</strong> Trained without any RoboTwin or simulation-style data, frozen AA-Spatial still predicts clean affordances zero-shot across both Clean and Randomized RoboTwin scenes.</span>
+            </li>
+            <li>
+              <span class="hl-dot"></span>
+              <span><strong>Training-Time Auxiliary Supervision (&lambda;<sub>aff</sub>=0.1) &amp; Zero Latency:</strong> Zero-shot teacher heatmaps supervise a lightweight spatial head during training, which is completely discarded at deployment so &pi;<sub>0.5</sub> runs purely from RGB inputs with zero runtime overhead.</span>
+            </li>
+            <li>
+              <span class="hl-dot"></span>
+              <span><strong>Stronger Visual Generalization (+2.6 pp Randomized):</strong> Direct heatmap concatenation helps on Clean scenes (75.6%) but degrades under randomization (70.6%), whereas representation shaping lifts Randomized success to <strong>76.2%</strong> (<strong>75.1%</strong> average).</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4 Verified RoboTwin Randomized Clips -->
+      <div class="policy-video-grid">
+        <article class="pvid-card">
+          <div class="pvid-frame">
+            <span class="pvid-tag teacher">Zero-Shot Teacher · No Sim Training</span>
+            <video src="assets/videos/pi05_train_shoes.mp4" loop muted playsinline controls data-autoplay-visible></video>
+          </div>
+          <div class="pvid-meta">
+            <h4>Place Dual Shoes — Zero-Shot AA-Spatial Teacher</h4>
+            <p>Predicted strictly zero-shot by frozen AA-Spatial (never trained on RoboTwin or simulation-style data) to supervise &pi;<sub>0.5</sub> offline during training.</p>
+          </div>
+        </article>
+
+        <article class="pvid-card">
+          <div class="pvid-frame">
+            <span class="pvid-tag rollout">Policy Rollout · RGB-Only (Randomized)</span>
+            <video src="assets/videos/pi05_act_shoes.mp4" loop muted playsinline controls data-autoplay-visible></video>
+          </div>
+          <div class="pvid-meta">
+            <h4>Place Dual Shoes — &pi;<sub>0.5</sub> + AA Aux</h4>
+            <p>Verified bimanual execution under domain randomization (table textures, clutter, lighting, and randomized shoe poses) using RGB inputs only.</p>
+          </div>
+        </article>
+
+        <article class="pvid-card">
+          <div class="pvid-frame">
+            <span class="pvid-tag rollout">Policy Rollout · RGB-Only (Randomized)</span>
+            <video src="assets/videos/pi05_cabinet.mp4" loop muted playsinline controls data-autoplay-visible></video>
+          </div>
+          <div class="pvid-meta">
+            <h4>Put Object into Cabinet — &pi;<sub>0.5</sub> + AA Aux</h4>
+            <p>Articulated bimanual drawer pull followed by accurate target placement inside the randomized cabinet interior.</p>
+          </div>
+        </article>
+
+        <article class="pvid-card">
+          <div class="pvid-frame">
+            <span class="pvid-tag rollout">Policy Rollout · RGB-Only (Randomized)</span>
+            <video src="assets/videos/pi05_can_basket.mp4" loop muted playsinline controls data-autoplay-visible></video>
+          </div>
+          <div class="pvid-meta">
+            <h4>Place Can into Basket — &pi;<sub>0.5</sub> + AA Aux</h4>
+            <p>Coordinated grasp and placement into the randomized shopping basket with improved spatial grounding from auxiliary supervision.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: BibTeX -->
+  <section class="section section-subtle" id="bibtex">
+    <div class="container-narrow">
+      <div class="section-head" style="margin-bottom:20px;">
+        <span class="section-eyebrow">07 · Citation</span>
+        <h2 class="section-title">BibTeX</h2>
+        <p class="section-desc">
+          If you find Affordance Anything, ScaleMerge, or the PhysAfford benchmark useful in your research, please consider citing our work:
+        </p>
+      </div>
+
+      <div class="bibtex-card">
+        <div class="bibtex-header">
+          <span class="bibtex-lang">BibTeX</span>
+          <button type="button" class="copy-btn" id="copyBibBtn">Copy BibTeX</button>
+        </div>
+        <pre class="bibtex-pre"><code id="bibtexCode">@article{zhang2026affordanceanything,
+  title     = {Affordance Anything},
+  author    = {Zhang, Pingrui and Li, Shuo and Hu, Jie},
+  journal   = {arXiv preprint arXiv:26XX.XXXXX},
+  year      = {2026}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Affordance Anything</strong> &middot; Fudan University &amp; Meituan Longcat
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to Top</a>
+        <a href="mailto:zhangpingrui@meituan.com">Contact Authors</a>
+        <a href="#bibtex">Cite</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Figure Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-resolution figure viewer">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close figure viewer">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCap"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
