@@ -1,6 +1,6 @@
 # Affordance Anything — Project Page
 
-Official static project website for **Affordance Anything** (*Pingrui Zhang\*, Shuo Li\*, Jie Hu† — Fudan University & Meituan Longcat*), ready for direct deployment on **GitHub Pages** with zero build steps.
+Official static project website for **Affordance Anything** (*Pingrui Zhang\*, Shuo Li\*, Jie Hu† — Fudan University & Meituan*), ready for direct deployment on **GitHub Pages** with zero build steps.
 
 ## Directory Structure
 
